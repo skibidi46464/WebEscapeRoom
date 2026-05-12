@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NETWORK BREACH — GRUPPO 7</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="js/main.js"></script>
+</head>
+
+<body>
+
+  <!-- SCHERMATA DI AVVIO (nascosta finché l'utente non accetta la sfida) -->
+  <div id="schermata-avvio" style="display:none">
+    <div class="contenitore-avvio">
+      <div class="logo-avvio">NETWORK BREACH</div>
+      <div class="sottotitolo-avvio">ESCAPE ROOM // SISTEMI E RETI // GRUPPO 7</div>
+      <div class="log-avvio" id="log-avvio"></div>
+      <div class="contenitore-barra-avvio">
+        <div id="barra-riempimento"></div>
+      </div>
+      <div id="testo-stato">INIZIALIZZAZIONE...</div>
+    </div>
+  </div>
+
+  <!-- LORE -->
+  <div id="schermata-lore">
+    <div id="lore-contenuto">
+      <div class="lore-header">
+        <div class="lore-categoria">WEB ESCAPE ROOM // BRIEFING OPERATIVO</div>
+        <h1 class="lore-titolo">Il Nodo Fantasma<br>della Rete</h1>
+        <div class="lore-separatore"></div>
+      </div>
+
+      <div class="lore-corpo">
+        <p>Dopo aver superato le stanze precedenti della Web Escape Room, il giocatore è ormai entrato nel cuore
+          dell'infrastruttura di rete. Tuttavia qualcosa non va: la rete principale dell'azienda è improvvisamente
+          <strong>collassata</strong>. I computer non riescono più a comunicare tra loro e molti servizi sono offline.
+        </p>
+
+        <p>Un misterioso <strong>"Nodo Fantasma"</strong> sembra bloccare il traffico di rete. I pacchetti vengono
+          inviati ma non raggiungono mai la destinazione corretta. I tecnici hanno scoperto che il problema riguarda i
+          protocolli fondamentali che permettono ai dispositivi di comunicare nella rete.</p>
+
+        <p>Il giocatore assume il ruolo di <strong>tecnico di rete</strong> incaricato di ripristinare le comunicazioni.
+          Per farlo dovrà analizzare messaggi di rete, decodificare protocolli e utilizzare strumenti di diagnostica
+          proprio come farebbe un vero amministratore di sistema.</p>
+
+        <div class="lore-blocco-anomalie">
+          <div class="lore-blocco-titolo">⚠ ANOMALIE RILEVATE</div>
+          <ul>
+            <li>Gli indirizzi IP e MAC non vengono più associati correttamente.</li>
+            <li>Alcuni messaggi di controllo della rete sono corrotti o nascosti.</li>
+            <li>I dispositivi non rispondono ai test di connessione.</li>
+          </ul>
+        </div>
+
+        <div class="lore-blocco-obiettivi">
+          <div class="lore-blocco-titolo">▶ OBIETTIVI MISSIONE</div>
+          <ul>
+            <li>Decifrare richieste e risposte ARP per ricostruire la corretta associazione tra indirizzi IP e MAC.</li>
+            <li>Interpretare messaggi ICMP per capire cosa sta succedendo nella rete.</li>
+            <li>Utilizzare il comando <code>ping</code> per individuare il nodo che sta causando il blocco.</li>
+          </ul>
+        </div>
+
+        <p>Solo risolvendo tutti gli enigmi sarà possibile identificare il Nodo Fantasma, ripristinare la comunicazione
+          tra i dispositivi e sbloccare l'accesso all'ultima uscita della rete.</p>
+
+        <div class="lore-avviso-finale">
+          Se il giocatore fallisce, la rete rimarrà isolata e tutti i sistemi continueranno a essere irraggiungibili.
+        </div>
+      </div>
+
+      <div class="lore-scroll-hint" id="lore-scroll-hint">
+        <span>↓ scorri per continuare</span>
+      </div>
+    </div>
+  </div>
+
+  <!--CONFERMA -->
+  <div id="modal-sfida">
+    <div class="modal-box">
+      <div class="modal-icona">⚡</div>
+      <div class="modal-titolo">Accettare la sfida?</div>
+      <div class="modal-sottotitolo">La rete dipende da te, operativo.</div>
+      <div class="modal-bottoni">
+        <button id="btn-sfida-si">SÌ, ACCETTO</button>
+        <button id="btn-sfida-no">NO, RIFIUTO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIFIUTO -->
+  <div id="modal-rifiuto">
+    <div class="modal-box modal-box-rifiuto">
+      <div class="modal-icona">🔌</div>
+      <div class="modal-titolo">Connessione terminata.</div>
+      <div class="modal-sottotitolo">Hai abbandonato il tuo posto. La rete rimarrà offline.<br>Speriamo che qualcun
+        altro salvi i sistemi.</div>
+      <button id="btn-riconnetti">↩ Riconnettiti</button>
+    </div>
+  </div>
+
+  <div id="contenitore-app" style="display:none">
+
+    <aside class="barra-laterale">
+      <div class="barra-laterale-top">
+        <div class="nome-progetto">NB-2026</div>
+        <div class="sottotitolo-progetto">NETWORK BREACH // G7</div>
+        <div class="separatore-laterale"></div>
+
+        <div class="timer-grande">
+          <span>TEMPO OPERATIVO</span>
+          <span id="contatore-tempo">00:00</span>
+        </div>
+
+        <div class="riga-statistiche">
+          <div class="casella-statistica">
+            <div class="valore-statistica" id="contatore-enigmi">0/3</div>
+            <div class="etichetta-statistica">ENIGMI</div>
+          </div>
+          <div class="casella-statistica">
+            <div class="valore-statistica" id="contatore-indizi">0/3</div>
+            <div class="etichetta-statistica">INDIZI</div>
+          </div>
+        </div>
+
+        <div class="contenitore-avanzamento">
+          <div class="etichetta-avanzamento">
+            <span>AVANZAMENTO</span>
+            <span id="percentuale-progresso">0%</span>
+          </div>
+          <div class="sfondo-barra">
+            <div id="barra-progresso"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="menu-navigazione">
+        <div class="voce-navigazione attiva" id="nav0">
+          <div class="numero-enigma">01</div>
+          <div class="corpo-voce">
+            <div class="titolo-voce">ARP FORENSICS</div>
+            <div class="descrizione-voce">Analisi tabella ARP</div>
+          </div>
+          <div class="icona-spunta" id="spunta0">—</div>
+        </div>
+        <div class="voce-navigazione" id="nav1">
+          <div class="numero-enigma">02</div>
+          <div class="corpo-voce">
+            <div class="titolo-voce">SUBNETTING</div>
+            <div class="descrizione-voce">Calcolo network address</div>
+          </div>
+          <div class="icona-spunta" id="spunta1">—</div>
+        </div>
+        <div class="voce-navigazione" id="nav2">
+          <div class="numero-enigma">03</div>
+          <div class="corpo-voce">
+            <div class="titolo-voce">CMD TERMINAL</div>
+            <div class="descrizione-voce">Ripristino connettività</div>
+          </div>
+          <div class="icona-spunta" id="spunta2">—</div>
+        </div>
+      </nav>
+
+      <div class="fondo-barra-laterale">
+        <div class="contatore-indizi">INDIZI RIMASTI: <span id="indizi-rimasti">3</span>/3</div>
+        <button class="pulsante-indizio">▶ RICHIEDI INDIZIO</button>
+      </div>
+    </aside>
+
+    <!-- AREA CENTRALE -->
+    <div class="area-centrale">
+      <div class="barra-superiore">
+        <div id="titolo-barra">ENIGMA 01 — ARP CACHE FORENSICS</div>
+        <div class="codice-documento">DOC: NB-2026-007</div>
+        <div id="stato-barra" class="in-corso">IN CORSO</div>
+      </div>
+
+      <div id="area-enigmi">
+
+        <!-- ARP -->
+        <div class="pannello attivo" id="pannello0">
+          <div class="riquadro-indizio" id="indizio0"></div>
+
+          <div class="intestazione-enigma">
+            <div class="categoria-enigma">ENIGMA 01 · ANALISI FORENSE</div>
+            <div class="titolo-enigma">ARP Cache Poisoning</div>
+            <div class="descrizione-enigma">
+              La tabella ARP del server è stata compromessa. Un attaccante ha eseguito un <strong>ARP
+                Poisoning</strong>:
+              ha inviato risposte ARP false per associare il suo MAC all'IP del gateway,
+              intercettando tutto il traffico (<strong>Man-in-the-Middle</strong>).
+              In una rete corretta ogni IP ha un MAC univoco — se due IP condividono lo stesso MAC, uno è falso.
+            </div>
+          </div>
+
+          <div class="contenitore-tabella">
+            <div class="intestazione-tabella">TABELLA ARP — SERVER ETH0</div>
+            <table class="tabella-arp">
+              <thead>
+                <tr>
+                  <th>IP ADDRESS</th>
+                  <th>MAC ADDRESS</th>
+                  <th>TIPO</th>
+                  <th>STATO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="riga-normale">
+                  <td>192.168.10.1</td>
+                  <td>A4:C3:F0:11:22:33</td>
+                  <td>dynamic</td>
+                  <td><span class="etichetta-stato etichetta-ok">✓ OK</span></td>
+                </tr>
+                <tr class="riga-normale">
+                  <td>192.168.10.10</td>
+                  <td>B8:27:EB:44:55:66</td>
+                  <td>dynamic</td>
+                  <td><span class="etichetta-stato etichetta-ok">✓ OK</span></td>
+                </tr>
+                <tr class="riga-normale">
+                  <td>192.168.10.20</td>
+                  <td>DC:A6:32:77:88:99</td>
+                  <td>dynamic</td>
+                  <td><span class="etichetta-stato etichetta-ok">✓ OK</span></td>
+                </tr>
+                <tr class="riga-sospetta">
+                  <td>192.168.10.1</td>
+                  <td>00:0C:29:AA:BB:CC</td>
+                  <td>dynamic</td>
+                  <td><span class="etichetta-stato etichetta-sospetto">⚠ ANOMALIA</span></td>
+                </tr>
+                <tr class="riga-sospetta">
+                  <td>192.168.10.30</td>
+                  <td>00:0C:29:AA:BB:CC</td>
+                  <td>dynamic</td>
+                  <td><span class="etichetta-stato etichetta-sospetto">⚠ ANOMALIA</span></td>
+                </tr>
+                <tr class="riga-normale">
+                  <td>192.168.10.50</td>
+                  <td>F0:18:98:DD:EE:FF</td>
+                  <td>dynamic</td>
+                  <td><span class="etichetta-stato etichetta-ok">✓ OK</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="blocco-domanda" id="domanda1">
+            <div class="intestazione-domanda">DOMANDA 1 / 3</div>
+            <div class="corpo-domanda">
+              <div class="testo-domanda">Quale IP è <span class="parola-chiave">vittima</span> dell'ARP Poisoning? (il
+                cui MAC è stato falsificato)</div>
+              <div class="lista-scelte">
+                <button class="scelta" data-v="w">A) 192.168.10.10</button>
+                <button class="scelta" data-v="w">B) 192.168.10.30</button>
+                <button class="scelta" data-v="c">C) 192.168.10.1 (gateway)</button>
+                <button class="scelta" data-v="w">D) 192.168.10.50</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="blocco-domanda" id="blocco-domanda2" style="opacity:.35;pointer-events:none">
+            <div class="intestazione-domanda">DOMANDA 2 / 3</div>
+            <div class="corpo-domanda">
+              <div class="testo-domanda">Qual è l'IP dell'<span class="parola-chiave">attaccante</span>? (ha il MAC
+                duplicato come reale)</div>
+              <div class="lista-scelte" id="domanda2">
+                <button class="scelta" data-v="w">A) 192.168.10.20</button>
+                <button class="scelta" data-v="c">B) 192.168.10.30</button>
+                <button class="scelta" data-v="w">C) 192.168.10.1</button>
+                <button class="scelta" data-v="w">D) 192.168.10.50</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="blocco-domanda" id="blocco-domanda3" style="opacity:.35;pointer-events:none">
+            <div class="intestazione-domanda">DOMANDA 3 / 3</div>
+            <div class="corpo-domanda">
+              <div class="testo-domanda">Perché l'attaccante usa lo stesso MAC del gateway e non un MAC casuale?</div>
+              <div class="lista-scelte" id="domanda3">
+                <button class="scelta" data-v="w">A) Per consumare meno energia di
+                  rete</button>
+                <button class="scelta" data-v="w">B) Perché i MAC casuali vengono
+                  bloccati dai firewall</button>
+                <button class="scelta" data-v="c">C) Così le vittime continuano a
+                  ricevere traffico normalmente, senza accorgersi dell'intercettazione</button>
+                <button class="scelta" data-v="w">D) Per rendere l'attacco più
+                  veloce</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="messaggio-risposta" id="feedback1"></div>
+        </div>
+
+        <!--SUBNETTING -->
+        <div class="pannello" id="pannello1">
+          <div class="riquadro-indizio" id="indizio1"></div>
+
+          <div class="intestazione-enigma">
+            <div class="categoria-enigma">ENIGMA 02 · ANALISI RETE</div>
+            <div class="titolo-enigma">Subnetting — Network Address</div>
+            <div class="descrizione-enigma">
+              Due host sospetti. Il firewall può bloccarli con una singola regola ACL solo se sono sulla stessa subnet.
+              Calcola manualmente il network address (IP <strong>AND</strong> Mask in binario), il broadcast, poi
+              rispondi.
+            </div>
+          </div>
+
+          <div class="griglia-host">
+            <div class="scheda-host">
+              <div class="etichetta-host">HOST A — SOSPETTO</div>
+              <div class="indirizzo-host">192.168.10.30</div>
+              <div class="maschera-host">Subnet Mask: 255.255.255.0 (/24)</div>
+            </div>
+            <div class="scheda-host">
+              <div class="etichetta-host">HOST B — SOSPETTO</div>
+              <div class="indirizzo-host">192.168.10.100</div>
+              <div class="maschera-host">Subnet Mask: 255.255.255.0 (/24)</div>
+            </div>
+          </div>
+
+          <div class="blocco-calcolo">
+            <div class="titolo-calcolo">OPERAZIONE AND — CALCOLO NETWORK ADDRESS</div>
+            <div class="riga-calcolo"><span class="etichetta-calcolo">Host A — ultimo ottetto (binario)</span><span
+                class="valore-calcolo">00011110 (30)</span></div>
+            <div class="riga-calcolo"><span class="etichetta-calcolo">Mask — ultimo ottetto (binario)</span><span
+                class="valore-calcolo">11111111 (255)</span></div>
+            <div class="riga-calcolo"><span class="etichetta-calcolo">AND → Network Address (Host A)</span><span
+                class="valore-calcolo sconosciuto" id="risultato-na">???</span></div>
+            <div class="riga-calcolo"><span class="etichetta-calcolo">Host B — ultimo ottetto (binario)</span><span
+                class="valore-calcolo">01100100 (100)</span></div>
+            <div class="riga-calcolo"><span class="etichetta-calcolo">AND → Network Address (Host B)</span><span
+                class="valore-calcolo sconosciuto" id="risultato-nb">???</span></div>
+            <div class="riga-calcolo"><span class="etichetta-calcolo">Broadcast (host bits tutti a 1)</span><span
+                class="valore-calcolo sconosciuto" id="risultato-bc">???</span></div>
+          </div>
+
+          <div class="contenitore-step">
+            <div class="indicatore-step attivo" id="indicatore1">1</div>
+            <div class="indicatore-step" id="indicatore2">2</div>
+            <div class="indicatore-step" id="indicatore3">3</div>
+            <div class="indicatore-step" id="indicatore4">4</div>
+          </div>
+
+          <div id="step1">
+            <div class="sezione-step">
+              <div class="etichetta-step">STEP 1 — Network Address di Host A</div>
+              <div class="riga-input">
+                <input class="campo-input" id="input-network-a" placeholder="192.168.___.___ " style="max-width:200px">
+                <button class="pulsante-azione" id="btn-verifica-na">VERIFICA</button>
+              </div>
+              <div class="messaggio-risposta" id="feedback-na"></div>
+            </div>
+          </div>
+
+          <div id="step2" style="opacity:.3;pointer-events:none">
+            <div class="sezione-step">
+              <div class="etichetta-step">STEP 2 — Network Address di Host B</div>
+              <div class="riga-input">
+                <input class="campo-input" id="input-network-b" placeholder="192.168.___.___ " style="max-width:200px">
+                <button class="pulsante-azione" id="btn-verifica-nb">VERIFICA</button>
+              </div>
+              <div class="messaggio-risposta" id="feedback-nb"></div>
+            </div>
+          </div>
+
+          <div id="step3" style="opacity:.3;pointer-events:none">
+            <div class="sezione-step">
+              <div class="etichetta-step">STEP 3 — Broadcast Address</div>
+              <div class="riga-input">
+                <input class="campo-input" id="input-broadcast" placeholder="192.168.___.___ " style="max-width:200px">
+                <button class="pulsante-azione" id="btn-verifica-bc">VERIFICA</button>
+              </div>
+              <div class="messaggio-risposta" id="feedback-bc"></div>
+            </div>
+          </div>
+
+          <div id="step4" style="opacity:.3;pointer-events:none">
+            <div class="sezione-step">
+              <div class="etichetta-step">STEP 4 — Stessa sottorete?</div>
+              <div class="lista-scelte" style="max-width:500px;margin-top:8px">
+                <button class="scelta" data-v="c">SÌ — stesso Network Address, stessa
+                  /24</button>
+                <button class="scelta" data-v="w">NO — Network Address
+                  diversi</button>
+              </div>
+              <div class="messaggio-risposta" id="feedback-sottorete"></div>
+            </div>
+          </div>
+        </div>
+
+        <!--CMD -->
+        <div class="pannello" id="pannello2">
+          <div class="riquadro-indizio" id="indizio2"></div>
+
+          <div class="intestazione-enigma">
+            <div class="categoria-enigma">ENIGMA 03 · TERMINALE DI EMERGENZA</div>
+            <div class="titolo-enigma">CMD — Ripristino Connettività</div>
+            <div class="descrizione-enigma">
+              Accesso al terminale del server ripristinato. La cache ARP è ancora avvelenata.
+              Esegui la sequenza corretta di comandi. Usa <code>help</code> se non ricordi la sintassi.
+              <strong>Nessun suggerimento</strong> — ragiona sui comandi.
+            </div>
+          </div>
+
+          <div class="lista-obiettivi">
+            <div class="intestazione-obiettivi">OBIETTIVI OPERATIVI</div>
+            <div class="voce-obiettivo"><span class="numero-obiettivo">①</span><span class="testo-obiettivo"
+                id="passo1">Verifica la configurazione IP </span></div>
+            <div class="voce-obiettivo"><span class="numero-obiettivo">②</span><span class="testo-obiettivo"
+                id="passo2">Ispeziona la tabella ARP </span></div>
+            <div class="voce-obiettivo"><span class="numero-obiettivo">③</span><span class="testo-obiettivo"
+                id="passo3">Testa connettività:  (fallirà)</span></div>
+            <div class="voce-obiettivo"><span class="numero-obiettivo">④</span><span class="testo-obiettivo"
+                id="passo4">Rimuovi voce avvelenata: </span></div>
+            <div class="voce-obiettivo"><span class="numero-obiettivo">⑤</span><span class="testo-obiettivo"
+                id="passo5">Ritesta:  — ora funziona</span></div>
+          </div>
+
+          <div class="finestra-terminale">
+            <div class="barra-terminale">
+              <span class="pallino rosso"></span>
+              <span class="pallino giallo"></span>
+              <span class="pallino verde"></span>
+              <span class="nome-terminale">root@breach-lab — ~</span>
+            </div>
+            <div id="schermo-terminale"></div>
+          </div>
+          <div class="messaggio-risposta" id="feedback3"></div>
+        </div>
+
+
+        <div class="pannello" id="pannello-vittoria">
+          <div class="contenuto-vittoria">
+            <div class="icona-vittoria">◈</div>
+            <div class="titolo-vittoria">BREACH NEUTRALIZZATO</div>
+            <div class="testo-vittoria">Tutti e 3 gli enigmi completati.<br>L'attaccante identificato. Rete
+              ripristinata.</div>
+            <div class="riquadro-stats">
+              <div class="cella-stats">
+                <div class="valore-stats" id="tempo-finale">—</div>
+                <div class="etichetta-stats">Tempo</div>
+              </div>
+              <div class="cella-stats">
+                <div class="valore-stats" id="indizi-finali">—</div>
+                <div class="etichetta-stats">Indizi</div>
+              </div>
+              <div class="cella-stats">
+                <div class="valore-stats">3/3</div>
+                <div class="etichetta-stats">Enigmi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1437 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #0e0e0e;
+  color: #ffffff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+}
+
+/*AVVIO*/
+#schermata-avvio {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s;
+}
+
+#schermata-avvio.nascosta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contenitore-avvio {
+  width: min(440px, 90vw);
+}
+
+.logo-avvio {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 4vw, 32px);
+  color: #e8ff00;
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+
+.sottotitolo-avvio {
+  font-size: 10px;
+  color: #2a2a2a;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.log-avvio {
+  font-size: 11px;
+  color: #333;
+  line-height: 1.9;
+  height: 180px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.log-avvio div {
+  animation: apparizione 0.1s ease both;
+}
+
+@keyframes apparizione {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.contenitore-barra-avvio {
+  height: 1px;
+  background: #111;
+  margin-bottom: 6px;
+}
+
+#barra-riempimento {
+  height: 100%;
+  width: 0;
+  background: #e8ff00;
+  transition: width 0.05s linear;
+}
+
+#testo-stato {
+  font-size: 10px;
+  color: #333;
+  letter-spacing: 2px;
+}
+
+/*sidebar + area centrale*/
+#contenitore-app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/*BARRA LATERALE SX*/
+.barra-laterale {
+  width: 260px;
+  flex-shrink: 0;
+  background: #161616;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.barra-laterale-top {
+  padding: 20px 20px 0;
+}
+
+.nome-progetto {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #e8ff00;
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+}
+
+.sottotitolo-progetto {
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+
+.separatore-laterale {
+  height: 1px;
+  background: #2a2a2a;
+  margin: 0 -20px 20px;
+}
+
+.timer-grande {
+  font-size: 32px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.timer-grande span {
+  font-size: 10px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* caselle statistiche */
+.riga-statistiche {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.casella-statistica {
+  flex: 1;
+  padding: 10px 0;
+  border: 1px solid #2a2a2a;
+  margin-right: -1px;
+  text-align: center;
+}
+
+.valore-statistica {
+  font-size: 16px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.etichetta-statistica {
+  font-size: 8px;
+  color: #d6d6d6;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+/* barra di avanzamento */
+.contenitore-avanzamento {
+  margin-bottom: 24px;
+}
+
+.etichetta-avanzamento {
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sfondo-barra {
+  height: 2px;
+  background: #262626;
+}
+
+#barra-progresso {
+  height: 100%;
+  width: 0%;
+  background: #e8ff00;
+  transition: width 0.7s ease;
+}
+
+/* menu enigmi */
+.menu-navigazione {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+
+.voce-navigazione {
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+  border-bottom: 1px solid #2a2a2a;
+  position: relative;
+  transition: 0.15s;
+}
+
+.voce-navigazione.bloccata {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.voce-navigazione.bloccata:hover {
+  background: transparent;
+}
+
+.voce-navigazione:hover,
+.voce-navigazione.attiva {
+  background: #1e1e1e;
+}
+
+.voce-navigazione.attiva::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e8ff00;
+}
+
+.voce-navigazione.completata::before {
+  background: #44cc88 !important;
+}
+
+.numero-enigma {
+  width: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #d6d6d6;
+  border-right: 1px solid #2a2a2a;
+}
+
+.voce-navigazione.attiva .numero-enigma {
+  color: #e8ff00;
+}
+
+.voce-navigazione.completata .numero-enigma {
+  color: #44cc88;
+}
+
+.corpo-voce {
+  flex: 1;
+  padding: 14px 16px;
+}
+
+.titolo-voce {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.voce-navigazione.attiva .titolo-voce {
+  color: #e8ff00;
+}
+
+.voce-navigazione.completata .titolo-voce {
+  color: #44cc88;
+}
+
+.descrizione-voce {
+  font-size: 9px;
+  color: #d6d6d6;
+}
+
+.icona-spunta {
+  width: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #4a4a4a;
+}
+
+/* completato: verde */
+.voce-navigazione.completata .icona-spunta {
+  color: #44cc88;
+}
+
+/* accessibile: giallo accento */
+.voce-navigazione.accessibile .icona-spunta {
+  color: #e8ff00;
+}
+
+/* bloccato: rosso spento */
+.voce-navigazione.bloccata .icona-spunta {
+  color: #ff4455;
+  opacity: 0.5;
+}
+
+.fondo-barra-laterale {
+  padding: 16px 20px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.contatore-indizi {
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.pulsante-indizio {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 136, 0, 0.3);
+  color: #ff8800;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+
+.pulsante-indizio:hover {
+  background: rgba(255, 136, 0, 0.08);
+  border-color: #ff8800;
+}
+
+/*barra superiore + pannelli*/
+.area-centrale {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.barra-superiore {
+  height: 44px;
+  flex-shrink: 0;
+  background: #161616;
+  border-bottom: 1px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 16px;
+}
+
+#titolo-barra {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  flex: 1;
+}
+
+.codice-documento {
+  font-size: 10px;
+  color: #4a4a4a;
+  letter-spacing: 1px;
+}
+
+#stato-barra {
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  border: 1px solid #2a2a2a;
+  color: #d6d6d6;
+}
+
+#stato-barra.in-corso {
+  border-color: #ff8800;
+  color: #ff8800;
+}
+
+#stato-barra.completato {
+  border-color: #44cc88;
+  color: #44cc88;
+}
+
+#area-enigmi {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 36px;
+}
+
+#area-enigmi::-webkit-scrollbar {
+  width: 4px;
+}
+
+#area-enigmi::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+
+/* un solo pannello visibile alla volta */
+.pannello {
+  display: none;
+}
+
+.pannello.attivo {
+  display: block;
+}
+
+/* INDIZIO*/
+.riquadro-indizio {
+  background: rgba(255, 136, 0, 0.05);
+  border: 1px solid rgba(255, 136, 0, 0.2);
+  border-left: 2px solid #ff8800;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: rgba(255, 160, 40, 0.9);
+  line-height: 1.8;
+  display: none;
+  animation: scorrimento-su 0.25s ease;
+}
+
+.riquadro-indizio.visibile {
+  display: block;
+}
+
+@keyframes scorrimento-su {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intestazione-indizio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.etichetta-indizio {
+  font-size: 9px;
+  color: rgba(255, 136, 0, .5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.pallini-indizio {
+  font-size: 12px;
+  color: #ff8800;
+  letter-spacing: 3px;
+}
+
+/*INTESTAZIONE ENIGMA*/
+.intestazione-enigma {
+  margin-bottom: 28px;
+}
+
+.categoria-enigma {
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.titolo-enigma {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.descrizione-enigma {
+  font-size: 12px;
+  color: #d6d6d6;
+  line-height: 1.9;
+  max-width: 680px;
+}
+
+.descrizione-enigma strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.descrizione-enigma code {
+  color: #ff8800;
+  background: rgba(255, 136, 0, .08);
+  padding: 1px 5px;
+}
+
+/* TABELLA ARP*/
+.contenitore-tabella {
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.intestazione-tabella {
+  background: #1e1e1e;
+  padding: 8px 16px;
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+table.tabella-arp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+table.tabella-arp th {
+  padding: 8px 14px;
+  text-align: left;
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: #1e1e1e;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+table.tabella-arp td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+table.tabella-arp tr:last-child td {
+  border-bottom: none;
+}
+
+table.tabella-arp tbody tr:hover td {
+  background: #1e1e1e;
+}
+
+table.tabella-arp tr.riga-normale td {
+  color: #ffffff;
+}
+
+table.tabella-arp tr.riga-sospetta td {
+  color: #ff8800;
+}
+
+
+table.tabella-arp tr.riga-sospetta {
+  animation: lampeggio-riga 2.8s infinite;
+}
+
+@keyframes lampeggio-riga {
+  50% {
+    background: rgba(255, 136, 0, .04);
+  }
+}
+
+/* badge di stato nelle righe */
+.etichetta-stato {
+  display: inline-block;
+  font-size: 8px;
+  padding: 2px 7px;
+  letter-spacing: 1px;
+}
+
+.etichetta-ok {
+  border: 1px solid rgba(68, 204, 136, .3);
+  color: #44cc88;
+}
+
+.etichetta-sospetto {
+  border: 1px solid rgba(255, 136, 0, .4);
+  color: #ff8800;
+}
+
+
+/*DOMANDE A SCELTA MULTIPLA*/
+.blocco-domanda {
+  margin-bottom: 20px;
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+}
+
+.intestazione-domanda {
+  background: #1e1e1e;
+  padding: 10px 16px;
+  font-size: 10px;
+  color: #d6d6d6;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.corpo-domanda {
+  padding: 16px;
+}
+
+.testo-domanda {
+  font-size: 12px;
+  color: #ffffff;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.testo-domanda .parola-chiave {
+  color: #e8ff00;
+}
+
+.lista-scelte {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scelta {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  color: #d6d6d6;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.12s;
+}
+
+.scelta::before {
+  content: '›';
+  color: #4a4a4a;
+  transition: color 0.12s;
+}
+
+.scelta:hover:not(:disabled) {
+  background: #1e1e1e;
+  border-color: #3a3a3a;
+  color: #ffffff;
+}
+
+.scelta:hover:not(:disabled)::before {
+  color: #e8ff00;
+}
+
+.scelta.corretta {
+  background: rgba(68, 204, 136, .08);
+  border-color: rgba(68, 204, 136, .4);
+  color: #44cc88;
+  pointer-events: none;
+}
+
+.scelta.corretta::before {
+  content: '✓';
+  color: #44cc88;
+}
+
+.scelta.sbagliata {
+  background: rgba(255, 68, 85, .08);
+  border-color: rgba(255, 68, 85, .4);
+  color: #ff4455;
+  animation: vibrazione 0.25s ease;
+}
+
+.scelta.sbagliata::before {
+  content: '✗';
+  color: #ff4455;
+}
+
+.scelta:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@keyframes vibrazione {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  30% {
+    transform: translateX(-5px);
+  }
+
+  70% {
+    transform: translateX(5px);
+  }
+}
+
+/*corretto / sbagliato*/
+.messaggio-risposta {
+  font-size: 11px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  display: none;
+  border-left: 2px solid currentColor;
+  line-height: 1.7;
+  animation: scorrimento-su 0.25s ease;
+}
+
+.messaggio-risposta.ok {
+  display: block;
+  color: #44cc88;
+  background: rgba(68, 204, 136, .05);
+}
+
+.messaggio-risposta.err {
+  display: block;
+  color: #ff4455;
+  background: rgba(255, 68, 85, .05);
+}
+
+/*INPUT E PULSANTI */
+.campo-input {
+  background: #161616;
+  border: none;
+  border-bottom: 1px solid #3a3a3a;
+  color: #ffffff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  padding: 10px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.campo-input:focus {
+  border-bottom-color: #e8ff00;
+}
+
+.campo-input::placeholder {
+  color: #4a4a4a;
+}
+
+.campo-input:disabled {
+  opacity: 0.4;
+}
+
+.pulsante-azione {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: 1px solid #e8ff00;
+  background: transparent;
+  color: #e8ff00;
+  text-transform: uppercase;
+  transition: all 0.12s;
+}
+
+.pulsante-azione:hover {
+  background: #e8ff00;
+  color: #0e0e0e;
+}
+
+.pulsante-azione:active {
+  transform: scale(0.98);
+}
+
+/* ENIGMA 2 */
+.griglia-host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .griglia-host {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scheda-host {
+  border: 1px solid #2a2a2a;
+  padding: 16px;
+  background: #1e1e1e;
+}
+
+.etichetta-host {
+  font-size: 8px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.indirizzo-host {
+  font-size: 18px;
+  color: #4488ff;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.maschera-host {
+  font-size: 10px;
+  color: #d6d6d6;
+}
+
+.blocco-calcolo {
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.titolo-calcolo {
+  background: #1e1e1e;
+  padding: 8px 14px;
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.riga-calcolo {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 11px;
+}
+
+.riga-calcolo:last-child {
+  border: none;
+}
+
+.etichetta-calcolo {
+  color: #d6d6d6;
+}
+
+.valore-calcolo {
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.valore-calcolo.sconosciuto {
+  color: #4a4a4a;
+}
+
+/* indicatori step */
+.contenitore-step {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.indicatore-step {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #4a4a4a;
+  transition: all 0.2s;
+}
+
+.indicatore-step.attivo {
+  border-color: #ff8800;
+  color: #ff8800;
+}
+
+.indicatore-step.completato {
+  border-color: #44cc88;
+  color: #44cc88;
+  background: rgba(68, 204, 136, .08);
+}
+
+.sezione-step {
+  margin-bottom: 18px;
+}
+
+.etichetta-step {
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.riga-input {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-top: 8px;
+}
+
+.riga-input .campo-input {
+  max-width: 220px;
+}
+
+/*ENIGMA 3*/
+.finestra-terminale {
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+}
+
+.barra-terminale {
+  background: #1e1e1e;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+/* pallini tipo mac */
+.pallino {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.pallino.rosso {
+  background: #ff5f57;
+}
+
+.pallino.giallo {
+  background: #ffbd2e;
+}
+
+.pallino.verde {
+  background: #28c840;
+}
+
+.nome-terminale {
+  margin-left: 6px;
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 1px;
+}
+
+#schermo-terminale {
+  background: #080808;
+  padding: 14px 16px;
+  min-height: 260px;
+  max-height: 340px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.85;
+  display: flex;
+  flex-direction: column;
+}
+
+#schermo-terminale::-webkit-scrollbar {
+  width: 3px;
+}
+
+#schermo-terminale::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+
+/* colori output terminale */
+.riga-terminale {
+  display: flex;
+  gap: 4px;
+}
+
+.testo-normale {
+  color: #2a2a2a;
+}
+
+.testo-verde {
+  color: #5a9a5a;
+}
+
+.testo-errore {
+  color: #cc4455;
+}
+
+.testo-info {
+  color: #cc8833;
+}
+
+.testo-comando {
+  color: #4488cc;
+}
+
+.testo-avviso {
+  color: #9966cc;
+}
+
+/* riga campo input */
+.riga-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.prompt-testo {
+  color: #3a5a3a;
+  flex-shrink: 0;
+}
+
+.campo-testo-terminale {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #5a9a5a;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  flex: 1;
+  caret-color: transparent;
+}
+
+
+.cursore-terminale {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  background: #5a9a5a;
+  vertical-align: text-bottom;
+  animation: lampeggio-cursore 1s step-start infinite;
+}
+
+@keyframes lampeggio-cursore {
+  50% {
+    opacity: 0;
+  }
+}
+
+/*lista obiettivi*/
+.lista-obiettivi {
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.intestazione-obiettivi {
+  background: #1e1e1e;
+  padding: 8px 14px;
+  font-size: 9px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.voce-obiettivo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 11px;
+}
+
+.voce-obiettivo:last-child {
+  border: none;
+}
+
+.numero-obiettivo {
+  color: #ff8800;
+  flex-shrink: 0;
+  width: 16px;
+}
+
+.testo-obiettivo {
+  color: #d6d6d6;
+}
+
+.testo-obiettivo code {
+  color: #ffffff;
+  background: #1e1e1e;
+  padding: 1px 4px;
+}
+
+.testo-obiettivo.completato {
+  text-decoration: line-through;
+  opacity: 0.4;
+}
+
+.testo-obiettivo.attivo {
+  color: #ffffff;
+}
+
+/*PANNELLO VITTORIA */
+#pannello-vittoria {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+#pannello-vittoria.attivo {
+  display: flex;
+}
+
+.contenuto-vittoria {
+  text-align: center;
+  max-width: 440px;
+}
+
+.icona-vittoria {
+  font-size: 48px;
+  margin-bottom: 20px;
+  filter: grayscale(1);
+}
+
+.titolo-vittoria {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: #e8ff00;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.testo-vittoria {
+  font-size: 11px;
+  color: #d6d6d6;
+  line-height: 2;
+  margin-bottom: 28px;
+}
+
+.riquadro-stats {
+  display: flex;
+  border: 1px solid #2a2a2a;
+}
+
+.cella-stats {
+  flex: 1;
+  padding: 16px;
+  text-align: center;
+  border-right: 1px solid #2a2a2a;
+}
+
+.cella-stats:last-child {
+  border: none;
+}
+
+.valore-stats {
+  font-size: 24px;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.etichetta-stats {
+  font-size: 8px;
+  color: #d6d6d6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/*SCHERMATA LORE */
+#schermata-lore {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: #0a0a0a;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px 80px;
+}
+
+#lore-contenuto {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lore-categoria {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e8ff00;
+  margin-bottom: 14px;
+}
+
+.lore-titolo {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 5vw, 48px);
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: 1px;
+}
+
+.lore-separatore {
+  width: 60px;
+  height: 3px;
+  background: #e8ff00;
+  margin-top: 20px;
+}
+
+.lore-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #c8c8c8;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.lore-corpo p strong {
+  color: #e8ff00;
+  font-weight: 600;
+}
+
+.lore-blocco-anomalie,
+.lore-blocco-obiettivi {
+  border-left: 3px solid;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lore-blocco-anomalie {
+  border-color: #cc4455;
+}
+
+.lore-blocco-obiettivi {
+  border-color: #33cc88;
+}
+
+.lore-blocco-titolo {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.lore-blocco-anomalie .lore-blocco-titolo {
+  color: #cc4455;
+}
+
+.lore-blocco-obiettivi .lore-blocco-titolo {
+  color: #33cc88;
+}
+
+.lore-corpo ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lore-corpo ul li::before {
+  content: '› ';
+  color: #888;
+}
+
+.lore-corpo code {
+  background: rgba(232, 255, 0, 0.1);
+  color: #e8ff00;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.lore-avviso-finale {
+  border: 1px solid #cc4455;
+  color: #cc4455;
+  padding: 14px 18px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.lore-scroll-hint {
+  text-align: center;
+  color: #444;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding-top: 10px;
+  animation: pulse-hint 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hint {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+.lore-scroll-hint.nascosta {
+  display: none;
+}
+
+/* MODAL SFIDA*/
+#modal-sfida,
+#modal-rifiuto {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(0, 0, 0, 0.75);
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+#modal-sfida.attivo,
+#modal-rifiuto.attivo {
+  display: flex;
+}
+
+.modal-box {
+  background: #111;
+  border: 1px solid #333;
+  padding: 40px 48px;
+  width: min(420px, 90vw);
+  text-align: center;
+  animation: modal-entra 0.25s ease;
+}
+
+@keyframes modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-icona {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.modal-titolo {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.modal-sottotitolo {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.modal-bottoni {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-bottoni button {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 10px 24px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: 0.15s, color 0.15s;
+}
+
+#btn-sfida-si {
+  background: #e8ff00;
+  color: #000;
+  border-color: #e8ff00;
+}
+
+#btn-sfida-si:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+#btn-sfida-no {
+  background: transparent;
+  color: #888;
+  border-color: #333;
+}
+
+#btn-sfida-no:hover {
+  border-color: #cc4455;
+  color: #cc4455;
+}
+
+.modal-box-rifiuto {
+  border-color: #cc4455;
+}
+
+#btn-riconnetti {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 10px 28px;
+  background: transparent;
+  color: #888;
+  border: 1px solid #444;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+#btn-riconnetti:hover {
+  color: #fff;
+  border-color: #fff;
+}
